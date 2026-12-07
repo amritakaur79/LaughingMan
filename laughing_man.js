@@ -1,6 +1,16 @@
-SQUARE_COUNT = 300;
-const TIMER_SPEED = 5;
-const SPEED = 2;
+const SQUARE_COUNT = 10;
+const TIMER_SPEED = 2;
+const SPEED = .5;
+const MAX_X = 500 - 56;
+const MAX_Y = 400 - 56;
+
+function randomColor() {
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 const firstSquare = document.querySelector("#square");
 
 firstSquare.style.left = "225px"; //width/2 - boxwidth/2
@@ -30,6 +40,16 @@ Array.from(box.children).forEach(
         setInterval(() => {
             x = x + dx;
             y = y + dy;
+
+            if (x <= 0 || x >= MAX_X) {
+                dx = -dx;
+                element.style.borderColor = randomColor();
+            }
+            if (y <= 0 || y >= MAX_Y) {
+                dy = -dy;
+                element.style.borderColor = randomColor();
+            }
+
             element.style.left = x + "px";
             element.style.top = y + "px";
         }, TIMER_SPEED);
@@ -37,3 +57,17 @@ Array.from(box.children).forEach(
 
     }
 )
+
+box.addEventListener("mouseover", (e) => {
+    if (e.target.id === "square") {
+        e.target.style.backgroundColor = randomColor();
+    } else if (e.target.tagName === "IMG") {
+        e.target.src = "orochimaru_50x50.jpg";
+    }
+});
+
+box.addEventListener("mouseout", (e) => {
+    if (e.target.tagName === "IMG") {
+        e.target.src = "laughing_man.jpg";
+    }
+});
